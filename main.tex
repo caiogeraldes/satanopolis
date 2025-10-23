@@ -1,0 +1,96 @@
+\documentclass[extrafontsizes]{memoir}
+
+\usepackage[fontsize=10pt]{scrextend}
+\settypeoutlayoutunit{mm}
+\setstocksize{180mm}{100mm}
+\settrimmedsize{\stockheight}{\stockwidth}{*}
+\settypeblocksize{130mm}{80mm}{*}
+\setlrmargins{10mm}{*}{*}
+\setulmargins{*}{*}{2}
+% \setlrmarginsandblock{20mm}{50mm}{*}
+% \setulmarginsandblock{25mm}{25mm}{*}
+\checkandfixthelayout%
+
+\usepackage{microtype}
+
+\usepackage{lipsum}
+
+\title{Satanópolis}
+\author{Manoel Benicio Fontenelle}
+\date{1878}
+
+\usepackage{indentfirst}
+\usepackage{fontspec}
+\newfontfamily\goudyfont{LTC Goudy Ornate}
+\newfontfamily\blackfont[Scale=0.8,FakeStretch=1.5]{Silva Text Black}
+\newfontfamily\hblackfont[Scale=1.3]{Silva Text Black}
+\newfontfamily\thinfont[FakeStretch=1.2]{Silva Text Light}
+\usepackage[main=brazil,french]{babel}
+\babelprovide{brazil}
+\setmainfont[Numbers=Lining]{FreightText Pro Book}
+\renewcommand{\printchaptertitle}[1]{\chaptitlefont \MakeTextUppercase{#1}}
+\renewcommand{\chaptitlefont}{\large\centering}
+\aliaspagestyle{chapter}{empty}
+\aliaspagestyle{title}{empty}
+\setlength{\beforechapskip}{80pt}
+\setlength{\afterchapskip}{40pt}
+\setSingleSpace{1.2}
+\SingleSpacing%
+\makeevenhead{headings}{}{\thepage}{}
+\makeoddhead{headings}{}{\thepage}{}
+\makeevenfoot{headings}{}{}{}
+\makeoddfoot{headings}{}{}{}
+
+
+\pretitle{\begin{center}\HUGE\bfseries\scshape}
+\posttitle{\par\end{center}\vskip 0.5em}
+\preauthor{\begin{center}
+\begin{tabular}[t]{c}}
+\postauthor{\end{tabular}\par\end{center}}
+\predate{\begin{center}\large}
+\postdate{\par\end{center}}
+
+\begin{document}
+
+\frontmatter
+\pagestyle{empty}
+
+{
+	\centering
+	\begin{vplace}
+		\Large\blackfont\MakeTextLowercase{\textsc{\thetitle}}
+	\end{vplace}
+
+}
+
+\cleartooddpage%
+{
+	\thispagestyle{empty}
+	\centering
+	\vspace*{10pt}
+	{\HUGE\hblackfont\textsc{\MakeTextLowercase{\thetitle}}}
+	\par\vspace{10pt}
+	\textsc{\LARGE\thinfont poema}
+	\par\vspace{10pt}
+	\textsc{\tiny por}
+	\par\vspace{10pt}
+	{\large\goudyfont Manoel\hspace{7pt}Benicio\hspace{7pt}Fontenelle}
+	\par\vspace{10pt}
+	\textsc{\blackfont\tiny natural do maranhão}
+	\par\vfill
+	{\small\thedate}
+
+}
+
+\pagestyle{headings}
+\chapter*{Aos leitores}
+\input{chaps/00.tex}
+
+\mainmatter%
+\makeevenhead{headings}{\thepage}{\textsc{canto i}}{}
+\makeoddhead{headings}{}{\textsc{satanópolis}}{\thepage}
+\chapter*{Canto Primeiro}
+\input{chaps/01.tex}
+
+
+\end{document}
